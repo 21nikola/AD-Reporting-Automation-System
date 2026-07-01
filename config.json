@@ -1,0 +1,8 @@
+{
+  "csv_folder": "./data",
+  "smtp_server": "smtp.example.com",
+  "smtp_port": 587,
+  "smtp_username": "user@example.com",
+  "sender": "report@example.com",
+  "receiver": "admin@example.com"
+}

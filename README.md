@@ -118,6 +118,8 @@ ad-user-automation/
 │
 ├── data/
 │
+├── config.json
+│
 ├── README.md
 └── .gitignore
 ```
@@ -126,7 +128,7 @@ ad-user-automation/
 
 ## 🚀 How to Run
 
-1. Place CSV file into `data/`
+1. Place a CSV file into the `data/` folder (or configure a custom path in `config.json`)
 
 2. Run:
 
@@ -138,15 +140,49 @@ python reporting/report-mail.py
 
 ## ⚙️ Configuration
 
-Uses environment variables:
+The system uses a configuration file and environment variables.
+
+### 1. config.json
+
+Example:
+
+```json
+{
+  "csv_folder": "./data",
+  "smtp_server": "smtp.example.com",
+  "smtp_port": 587,
+  "smtp_username": "user@example.com",
+  "sender": "report@example.com",
+  "receiver": "admin@example.com"
+}
+```
+
+---
+
+### 2. Environment Variables
+
+Sensitive data is not stored in config files.
 
 ```bash
-CSV_FOLDER=./data
-SMTP_SERVER=smtp.example.com
-SMTP_PORT=587
-SMTP_USERNAME=user
 SMTP_PASSWORD=your_password
 ```
+
+---
+
+## 📋 Logging
+
+The reporting script writes logs to:
+
+```
+app.log
+```
+
+Logs include:
+
+- Script start
+- CSV file processing
+- Email sending status
+- Errors and failures
 
 ---
 
@@ -162,8 +198,8 @@ SMTP_PASSWORD=your_password
 ## 🔐 Security
 
 - No credentials stored in code
-- Uses environment variables
-- Sensitive data excluded
+- Sensitive data handled via environment variables
+- CSV and logs excluded using `.gitignore`
 
 ---
 
