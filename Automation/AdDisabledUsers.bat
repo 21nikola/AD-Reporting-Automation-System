@@ -1,0 +1,1 @@
+powershell.exe -ExecutionPolicy Bypass -File AdDisabledUsers.ps1

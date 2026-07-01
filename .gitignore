@@ -1,0 +1,19 @@
+# Logs
+*.log
+
+# CSV files (generated reports)
+*.csv
+
+# Python
+__pycache__/
+*.pyc
+
+# Secrets / env
+.env
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Temp
+temp/
